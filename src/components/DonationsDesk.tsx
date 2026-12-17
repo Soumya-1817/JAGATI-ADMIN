@@ -10,7 +10,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { supabase, type DonationRow } from '../lib/supabase';
+import { extractEdgeError, supabase, type DonationRow } from '../lib/supabase';
 import { downloadA4ReceiptPdf } from '../lib/pdfReceipt';
 
 const IMPACT_AREAS = [
@@ -95,10 +95,12 @@ export const DonationsDesk: React.FC = () => {
       });
 
       if (error || !data?.ok) {
-        setFeedback({
-          type: 'err',
-          text: data?.error || error?.message || 'Action failed. Check Edge Function deployment & secrets.',
-        });
+        const msg = await extractEdgeError(
+          error,
+          data,
+          'Action failed. Check Edge Function deployment & secrets.'
+        );
+        setFeedback({ type: 'err', text: msg });
       } else {
         setFeedback({
           type: 'ok',

@@ -10,6 +10,31 @@ export const SUPABASE_PUBLISHABLE_KEY =
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+export async function extractEdgeError(
+  error: unknown,
+  data: { error?: string } | null | undefined,
+  fallback: string
+): Promise<string> {
+  if (data?.error) return data.error;
+  if (error && typeof error === 'object') {
+    const ctx = (error as { context?: Response }).context;
+    if (ctx && typeof ctx.json === 'function') {
+      try {
+        const body = (await ctx.json()) as { error?: string; message?: string };
+        if (body?.error) return body.error;
+        if (body?.message) return body.message;
+      } catch {
+        // Ignore response parse errors.
+      }
+    }
+    const msg = (error as { message?: string }).message;
+    if (msg && msg !== 'Edge Function returned a non-2xx status code') {
+      return msg;
+    }
+  }
+  return fallback;
+}
+
 export interface DonationRow {
   id: string;
   created_at: string;
