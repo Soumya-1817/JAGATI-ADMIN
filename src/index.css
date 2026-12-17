@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Archivo", system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", "Space Grotesk", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-obsidian: #0e4d35;
+  --color-ocean: #0b4f7a;
+  --color-emerald: #0e4d35;
+  --color-saffron: #e06419;
+  --color-ink: #0f1714;
+  --color-ink-muted: #42514b;
+  --color-rule: #dde2e6;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #09090b;
+  --color-surface: #121215;
+  --color-obsidian: #0e4d35;
+  --color-ocean: #0b4f7a;
+  --color-emerald: #136848;
+  --color-saffron: #f0762b;
+  --color-ink: #fafafa;
+  --color-ink-muted: #b4b8c0;
+  --color-rule: #242429;
+}
+
+:where(html.dark) .text-ocean {
+  color: #5eb8f2;
+}
+
+:where(html.dark) .text-emerald {
+  color: #47c995;
+}
+
+/* Circular ink-spread view transition from the theme toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
