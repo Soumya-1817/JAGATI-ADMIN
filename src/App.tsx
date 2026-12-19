@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
-  ArrowUpRight,
   FileText,
   Images,
   Layers,
@@ -22,9 +21,9 @@ type AdminTab = 'donations' | 'news' | 'programmes' | 'gallery' | 'policies';
 
 const TABS: Array<{ id: AdminTab; label: string; icon: typeof ReceiptIndianRupee }> = [
   { id: 'donations', label: 'Donations & Receipts', icon: ReceiptIndianRupee },
-  { id: 'news', label: 'News Room', icon: Newspaper },
+  { id: 'news', label: 'News & Updates', icon: Newspaper },
   { id: 'programmes', label: 'Extra Programmes', icon: Layers },
-  { id: 'gallery', label: 'Field Gallery', icon: Images },
+  { id: 'gallery', label: 'Gallery (Photos & Videos)', icon: Images },
   { id: 'policies', label: 'Policies & Contact', icon: FileText },
 ];
 
@@ -94,10 +93,9 @@ export function App() {
               href="https://www.jagatifoundation.org"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 border border-rule bg-canvas px-3 py-2 font-mono text-[11px] uppercase text-ink hover:border-ocean transition-colors"
+              className="hidden sm:inline-flex items-center justify-center rounded-lg border border-rule bg-canvas px-3.5 py-2 font-mono text-[11px] uppercase text-ink hover:border-ocean transition-colors"
             >
-              <span>Public Site</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-saffron" />
+              Public Site
             </a>
             <button
               type="button"

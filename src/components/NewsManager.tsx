@@ -6,7 +6,7 @@ export const NewsManager: React.FC = () => {
   const [items, setItems] = useState<NewsArticleRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState('Field Dispatch');
+  const [category, setCategory] = useState('Field Update');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [summary, setSummary] = useState('');
   const [content, setContent] = useState('');
@@ -50,7 +50,7 @@ export const NewsManager: React.FC = () => {
     setMsg(null);
     const { error } = await supabase.from('news_articles').insert({
       title: title.trim(),
-      category: category.trim() || 'Field Dispatch',
+      category: category.trim() || 'Field Update',
       published_date: date,
       summary: summary.trim(),
       content: content.trim() || summary.trim(),
@@ -66,7 +66,7 @@ export const NewsManager: React.FC = () => {
     setSummary('');
     setContent('');
     setImageUrl('');
-    setMsg('News dispatch published to the website!');
+    setMsg('Update published — appears first on Home & News & Updates!');
     await load();
   };
 
@@ -90,7 +90,7 @@ export const NewsManager: React.FC = () => {
         className="lg:col-span-5 border border-rule bg-surface p-6 space-y-4 border-t-4 border-t-emerald"
       >
         <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-saffron font-semibold">
-          PUBLISH NEWS DISPATCH
+          PUBLISH NEWS &amp; UPDATE
         </div>
 
         <div>

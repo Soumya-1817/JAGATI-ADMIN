@@ -28,8 +28,35 @@ const DEFAULT_TERMS_SECTIONS: LegalSection[] = [
   },
 ];
 
+const DEFAULT_COOKIES_SECTIONS: LegalSection[] = [
+  {
+    heading: 'Essential Functional Storage Only (No Ad Tracking)',
+    body: 'JAGATI Foundation does not use advertising pixels, behavioral profiling, retargeting trackers, or third-party marketing cookies. We store only minimal functional browser data strictly needed for website operation.',
+  },
+  {
+    heading: 'Theme Preference & Donation Verification Continuity',
+    body: 'We use local browser storage (jagati-theme) to remember your Light/Dark mode choice and strictly-necessary temporary session continuity during form submission and email OTP verification.',
+  },
+  {
+    heading: 'Embedded Map Preview',
+    body: 'The Contact & Footer Google Maps preview may set standard essential Google technical cookies when loading location map tiles.',
+  },
+];
+
+function getDefaultSections(slug: 'privacy-policy' | 'terms-and-conditions' | 'cookies-policy'): LegalSection[] {
+  if (slug === 'privacy-policy') return DEFAULT_PRIVACY_SECTIONS;
+  if (slug === 'terms-and-conditions') return DEFAULT_TERMS_SECTIONS;
+  return DEFAULT_COOKIES_SECTIONS;
+}
+
+function getDefaultTitle(slug: 'privacy-policy' | 'terms-and-conditions' | 'cookies-policy'): string {
+  if (slug === 'privacy-policy') return 'Privacy Policy';
+  if (slug === 'terms-and-conditions') return 'Terms and Conditions';
+  return 'Cookies & Local Storage Policy';
+}
+
 export const PoliciesAndSiteManager: React.FC = () => {
-  const [activeSlug, setActiveSlug] = useState<'privacy-policy' | 'terms-and-conditions'>('privacy-policy');
+  const [activeSlug, setActiveSlug] = useState<'privacy-policy' | 'terms-and-conditions' | 'cookies-policy'>('privacy-policy');
   const [title, setTitle] = useState('Privacy Policy');
   const [subtitle, setSubtitle] = useState('');
   const [effectiveDate, setEffectiveDate] = useState('2026-12-01');
@@ -61,18 +88,12 @@ export const PoliciesAndSiteManager: React.FC = () => {
           setSections(
             Array.isArray(data.sections) && data.sections.length > 0
               ? (data.sections as LegalSection[])
-              : activeSlug === 'privacy-policy'
-              ? DEFAULT_PRIVACY_SECTIONS
-              : DEFAULT_TERMS_SECTIONS
+              : getDefaultSections(activeSlug)
           );
         } else {
-          setTitle(activeSlug === 'privacy-policy' ? 'Privacy Policy' : 'Terms and Conditions');
+          setTitle(getDefaultTitle(activeSlug));
           setSubtitle('');
-          setSections(
-            activeSlug === 'privacy-policy'
-              ? DEFAULT_PRIVACY_SECTIONS
-              : DEFAULT_TERMS_SECTIONS
-          );
+          setSections(getDefaultSections(activeSlug));
         }
       });
     return () => {
@@ -177,7 +198,7 @@ export const PoliciesAndSiteManager: React.FC = () => {
                 LEGAL POLICIES EDITOR
               </div>
               <h2 className="font-display text-lg font-bold text-ink">
-                Privacy Policy & Terms
+                Privacy, Terms & Cookies Policies
               </h2>
             </div>
             <div className="flex gap-2">
@@ -202,6 +223,17 @@ export const PoliciesAndSiteManager: React.FC = () => {
                 }`}
               >
                 Terms & Conditions
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlug('cookies-policy')}
+                className={`px-3 py-1.5 font-mono text-[11px] uppercase border cursor-pointer ${
+                  activeSlug === 'cookies-policy'
+                    ? 'bg-ocean border-ocean text-white'
+                    : 'bg-canvas border-rule text-ink'
+                }`}
+              >
+                Cookies Policy
               </button>
             </div>
           </div>
